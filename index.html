@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>白鹤谣 · 石鱼镇江</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">鹤</span>
+        <div>
+          <h1>白鹤谣</h1>
+          <p>石鱼镇江</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud-pill">
+          <span class="hud-icon coin">贝</span>
+          <span class="hud-copy">灵砂<strong id="goldValue">120</strong></span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-icon seal">鱼</span>
+          <span class="hud-copy">封印<strong id="sealValue">100</strong></span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-icon wave">浪</span>
+          <span class="hud-copy">浪潮<strong><span id="waveValue">0</span>/<span id="totalWaves">3</span></strong></span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-icon water-icon">滴</span>
+          <span class="hud-copy">水位<strong id="waterText">平水</strong></span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-icon status-icon">阵</span>
+          <span class="hud-copy">状态<strong id="statusText">待命</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <div id="messageBar" class="message-bar">等待守印人开启封印阵</div>
+
+    <section class="battle-area">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="1280" height="720" aria-label="白鹤谣塔防战场"></canvas>
+        <div id="runeTooltip" class="rune-tooltip hidden">
+          <div id="runeTooltipChar" class="rune-tooltip-char">丰</div>
+          <p id="runeTooltipName"></p>
+          <p id="runeTooltipEffect"></p>
+          <p id="runeTooltipStatus"></p>
+        </div>
+        <div id="startOverlay" class="overlay visible">
+          <p class="overlay-kicker">长江水脉 · 白鹤传说</p>
+          <h2>石鱼镇江</h2>
+          <p>白鹤梁下，石鱼封印。<br>四方水祟将至，请守印人布防。</p>
+          <button id="startButton" class="primary-button" type="button">开启封印阵</button>
+        </div>
+        <!-- 保留 resultOverlay/restartBtn 供 JS 引用兼容（实际结算用 Canvas 绘制） -->
+        <div id="resultOverlay" class="overlay" style="display:none;"></div>
+        <button id="restartButton" style="display:none;"></button>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bottom-bar">
+      <div class="tower-select">
+        <button id="towerBtnCrane" class="tower-btn selected" type="button" data-tower="crane">
+          <span class="tower-btn-icon">鹤</span>
+          <span class="tower-btn-info">
+            <strong>白鹤射手</strong>
+            <small>非水系 · 贝 50</small>
+          </span>
+          <span class="key-hint">1</span>
+        </button>
+        <button id="towerBtnSeagrass" class="tower-btn" type="button" data-tower="seagrass">
+          <span class="tower-btn-icon sea-icon">草</span>
+          <span class="tower-btn-info">
+            <strong>海草炮</strong>
+            <small>水系 · 贝 60</small>
+          </span>
+          <span class="key-hint">2</span>
+        </button>
+      </div>
+      <button id="waveButton" class="wave-btn" type="button" disabled>
+        <span>召来下一浪</span>
+        <small id="waveHint">先开启封印阵</small>
+      </button>
+    </section>
+
+    <footer>
+      <span>白鹤谣 · 石鱼镇江</span>
+      <span>守一尾石鱼，护一江安澜</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
