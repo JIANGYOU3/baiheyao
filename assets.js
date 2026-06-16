@@ -10,6 +10,8 @@ const assetMap = Object.freeze({
 
   stone_fish_core: "assets/core/stone_fish_core.png",
   plot: "assets/core/plot.png",
+  path_tile: "assets/core/path_tile.png",
+  background: "assets/core/background.png",
 
   tower_crane_archer: "assets/towers/tower_crane_archer.png",
   tower_stonefish_eye: "assets/towers/tower_stonefish_eye.png",
@@ -45,12 +47,13 @@ class AssetManager {
   }
 
   preload() {
+    const bust = "?v=" + Date.now(); // 缓存破坏，强制重新加载
     for (const [key, source] of Object.entries(this.manifest)) {
       const image = new Image();
       this.status.set(key, "loading");
       image.onload = () => this.status.set(key, "ready");
       image.onerror = () => this.status.set(key, "missing");
-      image.src = source;
+      image.src = source + bust;
       this.images.set(key, image);
     }
   }

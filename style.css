@@ -12,10 +12,8 @@ html { min-width: 1280px; background: #78cfc6; }
 body {
   min-height: 100vh; margin: 0; color: var(--ink);
   font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
-  background: radial-gradient(circle at 8% 10%,rgba(255,255,255,0.7) 0 2px,transparent 3px),
-              radial-gradient(circle at 85% 15%,rgba(255,255,255,0.5) 0 4px,transparent 5px),
-              linear-gradient(180deg,#a9e9de 0%,#63c7c3 48%,#2c9fad 100%);
-  background-size: 60px 60px,100px 100px,auto; overflow-x: hidden;
+  background: url('assets/core/background_full.png') center/cover no-repeat fixed;
+  overflow-x: hidden;
 }
 button { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .game-shell { width: min(1500px,calc(100% - 24px)); margin: 0 auto; padding: 12px 0 10px; }
@@ -59,8 +57,7 @@ button { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-c
 .battle-area { margin-top: 6px; }
 .canvas-wrap {
   position: relative; width: 100%; aspect-ratio: 1280/720; overflow: hidden;
-  border: 3px solid var(--wood); border-radius: 20px; background: #5bc5c3;
-  box-shadow: var(--shadow),inset 0 0 0 2px rgba(255,255,255,0.75);
+  background: transparent;
 }
 #gameCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 .rune-tooltip {

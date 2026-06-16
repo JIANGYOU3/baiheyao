@@ -592,20 +592,19 @@ function draw() {
 }
 
 function drawBg() {
-  var g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#8de0d2"); g.addColorStop(0.5, "#5bc5c3"); g.addColorStop(1, "#2b9aaa");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalAlpha = 0.10;
+  // 背景由 CSS body background-image 处理，Canvas 保持透明透出背景图
+  // 仅绘制轻量水纹光效叠加
+  ctx.save(); ctx.globalAlpha = 0.06;
   for (var x = -200; x < W + 200; x += 220) {
     var sw = Math.sin(state.elapsed * 0.2 + x) * 16;
     var l = ctx.createLinearGradient(x, 0, x + 140, H);
-    l.addColorStop(0, "rgba(255,255,220,0.8)"); l.addColorStop(1, "rgba(255,255,220,0)");
+    l.addColorStop(0, "rgba(255,255,220,0.6)"); l.addColorStop(1, "rgba(255,255,220,0)");
     ctx.fillStyle = l; ctx.beginPath();
     ctx.moveTo(x + sw, 0); ctx.lineTo(x + 90 + sw, 0);
     ctx.lineTo(x + 270, H); ctx.lineTo(x + 100, H); ctx.fill();
   }
   ctx.restore();
-  ctx.save(); ctx.strokeStyle = "rgba(230,255,245,0.18)"; ctx.lineWidth = 2;
+  ctx.save(); ctx.strokeStyle = "rgba(230,255,245,0.12)"; ctx.lineWidth = 2;
   for (var y = 50; y < H; y += 82) {
     ctx.beginPath();
     for (var x = -20; x <= W + 20; x += 30) { var wy = y + Math.sin(x * 0.022 + state.elapsed * 0.7) * 5; if (x === -20) ctx.moveTo(x, wy); else ctx.lineTo(x, wy); }
